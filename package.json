@@ -1,0 +1,54 @@
+{
+  "name": "accounting-pos",
+  "version": "1.1.0",
+  "description": "شباك ERP - نظام محاسبة ونقطة بيع",
+  "scripts": {
+    "start": "node --no-warnings server.js",
+    "desktop": "electron .",
+    "dist:win": "electron-builder --win"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.3.0"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "main": "main.js",
+  "build": {
+    "appId": "com.hala.accounting",
+    "productName": "Shubbak ERP",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "server.js",
+      "lib.js",
+      "schema.sql",
+      "main.js",
+      "routes/**",
+      "public/**",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "public/icon.png",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false,
+      "language": "1025",
+      "shortcutName": "شباك ERP"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0"
+  }
+}
